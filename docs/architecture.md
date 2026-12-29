@@ -21,12 +21,12 @@ flowchart LR
   banklink["Banklink<br/>Link requests and signed webhooks"]
   gemini["Google Gemini<br/>Optional analytics insight and report content"]
 
-  user -->|Browser · HTTP(S)| frontend
+  user -->|Browser over HTTP or HTTPS| frontend
   frontend -->|Supabase JS · HTTPS| auth
-  frontend -->|REST · HTTP(S) · access token| api
-  api -->|JSON or PDF response · HTTP(S)| frontend
-  frontend -->|Socket.IO · HTTP(S)/WS(S) · authenticated connection| api
-  api -->|User-scoped Socket.IO events · WS(S)| frontend
+  frontend -->|REST over HTTP or HTTPS with access token| api
+  api -->|JSON or PDF response over HTTP or HTTPS| frontend
+  frontend -->|Authenticated Socket.IO over HTTP or WebSocket| api
+  api -->|User-scoped Socket.IO events over WebSocket| frontend
   api -->|Token validation and admin identity operations · HTTPS| auth
   api -->|Queries and mutations · HTTPS| db
   api -->|Statement upload and retrieval · HTTPS| storage
