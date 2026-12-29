@@ -12,7 +12,7 @@ This specification describes the architecture present in the Finance Tracker rep
 
 Finance Tracker is a layered client/server web application with a modular monolith backend. The Next.js frontend and Express API run as separate application processes; finance domains are modules hosted together by one backend application. Supabase provides identity, PostgreSQL persistence, and object storage. Redis supports cache and rate-limit functions. Banklink and Gemini are external integrations. The diagram is a C4 container view.
 
-![Finance Tracker system architecture](assets/architecture.svg)
+See the [Mermaid architecture diagram and data flows](architecture.md).
 
 The overall deployment has presentation, application, and managed data/service responsibilities. The backend's route, controller, middleware, and domain-service layers share one process; they are not independently deployed microservices.
 

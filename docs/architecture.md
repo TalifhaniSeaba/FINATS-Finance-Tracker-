@@ -1,6 +1,41 @@
 # Finance Tracker Architecture
 
-![Finance Tracker C4 container architecture](assets/architecture.svg)
+```mermaid
+flowchart LR
+  user[User in browser]
+
+  subgraph finance[Finance Tracker software system]
+    direction LR
+    frontend["Next.js frontend<br/>React · TypeScript<br/>Browser UI, Supabase session client, API and Socket.IO clients"]
+    api["Express API<br/>Node.js · TypeScript · one backend process<br/>Routes, controllers, middleware, domain services and Socket.IO server"]
+    redis[("Redis<br/>Cache and distributed rate-limit state")]
+  end
+
+  subgraph supabase[External managed platform · Supabase]
+    direction TB
+    auth["Supabase Auth<br/>Sessions, MFA, password reset and token validation"]
+    db[("Supabase PostgreSQL<br/>Finance, analytics and administration data")]
+    storage[("Supabase Storage<br/>Private statement-file bucket")]
+  end
+
+  banklink["Banklink<br/>Link requests and signed webhooks"]
+  gemini["Google Gemini<br/>Optional analytics insight and report content"]
+
+  user -->|Browser · HTTP(S)| frontend
+  frontend -->|Supabase JS · HTTPS| auth
+  frontend -->|REST · HTTP(S) · access token| api
+  api -->|JSON or PDF response · HTTP(S)| frontend
+  frontend -->|Socket.IO · HTTP(S)/WS(S) · authenticated connection| api
+  api -->|User-scoped Socket.IO events · WS(S)| frontend
+  api -->|Token validation and admin identity operations · HTTPS| auth
+  api -->|Queries and mutations · HTTPS| db
+  api -->|Statement upload and retrieval · HTTPS| storage
+  api -->|Redis protocol · cache and rate-limit operations| redis
+  api -->|Create link request · HTTPS| banklink
+  banklink -->|Signed webhook · HTTPS| api
+  api -->|Analytics context · HTTPS| gemini
+  gemini -->|Generated content · HTTPS| api
+```
 
 ## Architecture classification
 

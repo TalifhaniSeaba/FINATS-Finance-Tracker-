@@ -18,7 +18,7 @@ A personal finance web app for consolidating account activity, importing stateme
 
 ## Architecture
 
-![Finance Tracker system architecture](docs/assets/architecture.svg)
+See the [Mermaid architecture diagram and data flows](docs/architecture.md).
 
 Architecture: layered client/server application with a modular monolith API.
 
